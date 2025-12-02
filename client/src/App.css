@@ -1,0 +1,23 @@
+.app {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.placeholder-page {
+    text-align: center;
+    padding: var(--spacing-2xl);
+    max-width: 600px;
+    margin: var(--spacing-2xl) auto;
+}
+
+.placeholder-page h1 {
+    margin-bottom: var(--spacing-lg);
+    font-size: var(--font-size-4xl);
+}
+
+.placeholder-page p {
+    margin-bottom: var(--spacing-md);
+    font-size: var(--font-size-lg);
+    color: var(--color-text-secondary);
+}
