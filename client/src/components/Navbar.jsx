@@ -1,7 +1,10 @@
 import React from 'react';
+import { useTheme } from '../context/ThemeContext';
 import './Navbar.css';
 
 const Navbar = () => {
+    const { theme, toggleTheme } = useTheme();
+
     return (
         <nav className="navbar">
             <div className="container">
@@ -24,6 +27,14 @@ const Navbar = () => {
                         <a href="#audit" className="nav-link">
                             Audit Trail
                         </a>
+                        <button
+                            className="theme-toggle"
+                            onClick={toggleTheme}
+                            aria-label="Toggle theme"
+                            title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+                        >
+                            {theme === 'light' ? '🌙' : '☀️'}
+                        </button>
                     </div>
                 </div>
             </div>

@@ -1,14 +1,18 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
+import { ThemeProvider } from './context/ThemeContext';
+import { ToastProvider } from './context/ToastContext';
 import Navbar from './components/Navbar';
 import TradesDashboard from './pages/TradesDashboard';
 import AuditTrail from './pages/AuditTrail';
+import MigrationFlow from './pages/MigrationFlow';
+import Mappings from './pages/Mappings';
 import './App.css';
 
 const App = () => {
-    const [currentPage, setCurrentPage] = React.useState('dashboard');
+    const [currentPage, setCurrentPage] = useState('dashboard');
 
     // Simple router based on hash
-    React.useEffect(() => {
+    useEffect(() => {
         const handleHashChange = () => {
             const path = window.location.hash.slice(1) || 'dashboard';
             setCurrentPage(path);
@@ -27,39 +31,25 @@ const App = () => {
             case 'audit':
                 return <AuditTrail />;
             case 'migration-flow':
-                return (
-                    <div className="page">
-                        <div className="container">
-                            <div className="placeholder-page card">
-                                <h1>🔄 Migration Flow</h1>
-                                <p>Visual migration workflow will be displayed here.</p>
-                                <p>This feature shows the step-by-step process of migrating trades from source to target systems.</p>
-                            </div>
-                        </div>
-                    </div>
-                );
+                return <MigrationFlow />;
             case 'mappings':
-                return (
-                    <div className="page">
-                        <div className="container">
-                            <div className="placeholder-page card">
-                                <h1>🗺️ Trade Mappings</h1>
-                                <p>Field mapping configuration will be displayed here.</p>
-                                <p>Define how fields from the source system map to the target system.</p>
-                            </div>
-                        </div>
-                    </div>
-                );
+                return <Mappings />;
             default:
                 return <TradesDashboard />;
         }
     };
 
     return (
-        <div className="app">
-            <Navbar />
-            {renderPage()}
-        </div>
+        <ThemeProvider>
+            <ToastProvider>
+                <div className="app">
+                    <Navbar currentPage={currentPage} onNavigate={setCurrentPage} />
+                    <main className="main-content">
+                        {renderPage()}
+                    </main>
+                </div>
+            </ToastProvider>
+        </ThemeProvider>
     );
 };
 

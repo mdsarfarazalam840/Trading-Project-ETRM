@@ -9,17 +9,43 @@ public class TradeMapping
     [BsonRepresentation(BsonType.ObjectId)]
     public string? Id { get; set; }
 
+    [BsonElement("sourceSystem")]
+    public string SourceSystem { get; set; } = string.Empty;
+
     [BsonElement("sourceField")]
-    public required string SourceField { get; set; }
+    public string SourceField { get; set; } = string.Empty;
+
+    [BsonElement("targetSystem")]
+    public string TargetSystem { get; set; } = string.Empty;
 
     [BsonElement("targetField")]
-    public required string TargetField { get; set; }
+    public string TargetField { get; set; } = string.Empty;
 
+    [BsonElement("transformationRule")]
+    [BsonIgnoreIfDefault]
+    public string TransformationRule { get; set; } = "Direct Copy";
+
+    // For backward compatibility with old documents
     [BsonElement("transformScript")]
-    public string? TransformScript { get; set; }
+    [BsonIgnoreIfDefault]
+    [BsonIgnoreIfNull]
+    private string? TransformScript
+    {
+        get => null;
+        set { if (!string.IsNullOrEmpty(value)) TransformationRule = value; }
+    }
 
+    [BsonElement("dataType")]
+    public string DataType { get; set; } = "String";
+
+    // For backward compatibility with old documents that had 'description'
     [BsonElement("description")]
-    public string? Description { get; set; }
+    [BsonIgnoreIfDefault]
+    [BsonIgnoreIfNull]
+    private string? Description { get; set; }
+
+    [BsonElement("isMandatory")]
+    public bool IsMandatory { get; set; } = false;
 
     [BsonElement("isActive")]
     public bool IsActive { get; set; } = true;

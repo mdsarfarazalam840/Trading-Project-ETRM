@@ -12,6 +12,7 @@ const api = axios.create({
 
 // Trades API
 export const tradesApi = {
+    getStatistics: () => api.get('/trades/statistics'),
     getAll: (status = null) => {
         const params = status ? { status } : {};
         return api.get('/trades', { params });
@@ -22,7 +23,6 @@ export const tradesApi = {
     delete: (id) => api.delete(`/trades/${id}`),
     migrate: (id, targetSystem, user = 'System') =>
         api.post(`/trades/${id}/migrate`, { targetSystem, user }),
-    getStatistics: () => api.get('/trades/statistics'),
 };
 
 // Migrations API

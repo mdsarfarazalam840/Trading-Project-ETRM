@@ -1,0 +1,11 @@
+{
+    "TradeId": "API-TEST-001",
+    "TradeType": "Buy",
+    "Commodity": "Gold",
+    "Counterparty": "TestBank",
+    "Quantity": 100,
+    "Price": 1500.50,
+    "TradeDate": "2025-12-03T10:00:00Z",
+    "SourceSystem": "API-TEST",
+    "Status": 0
+}

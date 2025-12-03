@@ -43,3 +43,4 @@ C:\Users\kekeb\Downloads\Trading_Pro\server\src\TradingApi\obj\Debug\net8.0\refi
 C:\Users\kekeb\Downloads\Trading_Pro\server\src\TradingApi\obj\Debug\net8.0\TradingApi.pdb
 C:\Users\kekeb\Downloads\Trading_Pro\server\src\TradingApi\obj\Debug\net8.0\TradingApi.genruntimeconfig.cache
 C:\Users\kekeb\Downloads\Trading_Pro\server\src\TradingApi\obj\Debug\net8.0\ref\TradingApi.dll
+C:\Users\kekeb\Downloads\Trading_Pro\server\src\TradingApi\obj\Debug\net8.0\TradingApi.sourcelink.json

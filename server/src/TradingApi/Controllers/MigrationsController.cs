@@ -79,6 +79,8 @@ public class MigrationsController : ControllerBase
     {
         try
         {
+            // Ensure Id is null so MongoDB can generate it
+            mapping.Id = null;
             var createdMapping = await _tradeService.CreateMappingAsync(mapping);
             return CreatedAtAction(nameof(GetAllMappings), createdMapping);
         }
